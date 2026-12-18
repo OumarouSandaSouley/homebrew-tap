@@ -1,0 +1,48 @@
+name: Test Homebrew formula
+
+on:
+  push:
+    paths:
+      - "Formula/**"
+      - ".github/workflows/test-homebrew.yml"
+  pull_request:
+    paths:
+      - "Formula/**"
+      - ".github/workflows/test-homebrew.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  formula:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - macos-15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+      HOMEBREW_NO_ENV_HINTS: "1"
+    steps:
+      - name: Check out tap
+        uses: actions/checkout@v7
+
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@d482da0e602890d3160aade42e72c8556103bf04 # 2026.10.26.1
+        with:
+          core: true
+          cask: false
+
+      - name: Audit formula
+        run: brew audit --strict --new Formula/devnotify.rb
+
+      - name: Install formula
+        run: brew install --formula ./Formula/devnotify.rb
+
+      - name: Test installed formula
+        run: brew test devnotify

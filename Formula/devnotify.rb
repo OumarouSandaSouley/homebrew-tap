@@ -3,7 +3,6 @@ class Devnotify < Formula
   homepage "https://github.com/OumarouSandaSouley/Dev-Notify"
   url "https://github.com/OumarouSandaSouley/Dev-Notify/releases/download/v2.0.0/devnotify-cli-2.0.0-x86_64-unknown-linux-gnu.tar.gz"
   sha256 "863e0ce5897ea62dee5bcb1d607e3e6a8b6be7fa99ad91a6c5da00ca8915b24a"
-  version "2.0.0"
   license "MIT"
 
   on_macos do
@@ -30,3 +29,4 @@ class Devnotify < Formula
     assert_match "devnotify #{version}", shell_output("#{bin}/devnotify --version")
   end
 end
+

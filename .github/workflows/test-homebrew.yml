@@ -38,11 +38,15 @@ jobs:
           core: true
           cask: false
 
+      - name: Tap DevNotify packages
+        run: brew tap OumarouSandaSouley/tap
+
       - name: Audit formula
-        run: brew audit --strict --new Formula/devnotify.rb
+        run: brew audit --strict --new OumarouSandaSouley/tap/devnotify
 
       - name: Install formula
-        run: brew install --formula ./Formula/devnotify.rb
+        run: brew install OumarouSandaSouley/tap/devnotify
 
       - name: Test installed formula
-        run: brew test devnotify
+        run: brew test OumarouSandaSouley/tap/devnotify
+
